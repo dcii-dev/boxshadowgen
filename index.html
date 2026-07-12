@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Visual CSS box-shadow generator with multi-layer stacking, live preview, inset shadows, opacity control, ready-made presets, and copy-ready CSS output.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="CSS Box Shadow Generator | BoxShadowGen">
+  <meta property="og:description"
+    content="Build layered CSS box-shadows visually with live preview, per-layer controls, presets, and production-ready CSS output.">
+  <meta property="og:url" content="https://boxshadowgen.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://boxshadowgen.com/images/opengraph.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS Box Shadow Generator | BoxShadowGen">
+  <meta name="twitter:description"
+    content="Layered CSS box-shadow builder with live preview, inset support, presets, and copy-ready CSS.">
+  <meta name="twitter:image" content="https://boxshadowgen.com/images/opengraph.png">
+  <link rel="canonical" href="https://boxshadowgen.com/">
+  <title>CSS Box Shadow Generator | BoxShadowGen</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/ads.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('boxshadowgen-theme');
+      if (t === 'dark' || t === 'light') {
+        document.documentElement.setAttribute('data-theme', t);
+      } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Google tag (gtag.js) — replace G-XXXXXXXXXX with the real property ID at launch -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+
+<body>
+
+  <!-- SKIP NAVIGATION -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- HEADER -->
+  <header class="site-header" role="banner">
+    <div class="site-header__inner">
+      <a href="/" class="site-header__logo" aria-label="BoxShadowGen home">
+        <img src="images/favicon.svg" alt="" width="32" height="32" class="site-header__icon">
+        BoxShadowGen
+      </a>
+      <div class="site-header__actions">
+        <a class="site-header__hub-link" href="https://otherusefultools.com/" target="_blank" rel="noopener" aria-label="Visit OtherUsefulTools.com">
+          OtherUsefulTools.com
+        </a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode"
+          aria-pressed="false">
+          <span class="theme-toggle__icon theme-toggle__icon--light" aria-hidden="true">&#9728;</span>
+          <span class="theme-toggle__icon theme-toggle__icon--dark" aria-hidden="true">&#9790;</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- AD LEADERBOARD TOP -->
+  <div class="ad-slot ad-slot--leaderboard" aria-hidden="true">
+    <span class="ad-slot__label">Advertisement</span>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="site-main" id="main-content">
+
+    <!-- TOOL SECTION -->
+    <section class="tool-section" aria-labelledby="tool-heading">
+      <div class="tool-section__inner">
+
+        <h1 class="tool-section__title" id="tool-heading">CSS Box Shadow Generator</h1>
+        <p class="tool-section__description">
+          Stack multiple box-shadow layers, tune offset, blur, spread, color, and opacity with live sliders,
+          then copy production-ready CSS. Includes inset shadows and one-click presets.
+        </p>
+
+        <!-- LIVE STATUS -->
+        <div class="sr-only" id="tab-status" role="status" aria-live="polite" aria-atomic="true"></div>
+
+        <!-- TAB NAVIGATION -->
+        <div class="tab-nav" role="tablist" aria-label="Tool mode">
+          <button class="tab-btn tab-btn--active" role="tab" id="tab-builder" aria-controls="panel-builder"
+            aria-selected="true" tabindex="0">Builder</button>
+          <button class="tab-btn" role="tab" id="tab-presets" aria-controls="panel-presets" aria-selected="false"
+            tabindex="-1">Presets</button>
+        </div>
+
+        <!-- ======================== BUILDER PANEL ======================== -->
+        <div class="tab-panel" id="panel-builder" role="tabpanel" aria-labelledby="tab-builder">
+          <div class="tool-layout">
+
+            <!-- BUILDER CONTROLS -->
+            <div class="tool-controls">
+              <div class="controls-header">
+                <button class="reset-btn" id="undo-btn" type="button"
+                  data-tooltip="Undo the last change (Ctrl+Z)" aria-label="Undo">&#8630; Undo</button>
+                <button class="reset-btn" id="redo-btn" type="button"
+                  data-tooltip="Redo the last undone change (Ctrl+Y)" aria-label="Redo">Redo &#8631;</button>
+                <button class="reset-btn" id="builder-reset-btn" type="button"
+                  data-tooltip="Reset all layers and preview settings back to their defaults">&#8635; Reset</button>
+              </div>
+
+              <!-- IMPORT FROM CSS -->
+              <details class="import-panel">
+                <summary class="import-panel__summary">Import from CSS</summary>
+                <div class="import-panel__body">
+                  <label class="form-group__hint" for="import-input">
+                    Paste a <code>box-shadow</code> value or full declaration to edit it here.
+                  </label>
+                  <textarea class="import-panel__textarea form-group__input" id="import-input" rows="3"
+                    spellcheck="false" autocomplete="off"
+                    placeholder="box-shadow: 0 10px 20px rgba(0,0,0,0.15);"></textarea>
+                  <div class="import-panel__actions">
+                    <button class="add-item-btn" id="import-btn" type="button">Import</button>
+                    <span class="import-panel__msg" id="import-msg" role="status" aria-live="polite"></span>
+                  </div>
+                </div>
+              </details>
+
+              <!-- SHADOW STATE (HOVER) -->
+              <fieldset class="control-fieldset">
+                <legend class="control-fieldset__legend">Shadow State</legend>
+                <label class="toggle-label">
+                  <input type="checkbox" class="toggle-label__checkbox" id="hover-enable">
+                  <span class="toggle-label__text">Enable hover state</span>
+                </label>
+                <div id="hover-controls" hidden>
+                  <div class="seg-control" role="group" aria-label="Which state to edit">
+                    <button class="seg-control__btn seg-control__btn--active" type="button" id="edit-rest"
+                      data-target="rest">Rest</button>
+                    <button class="seg-control__btn" type="button" id="edit-hover" data-target="hover">Hover</button>
+                  </div>
+                  <div class="control-group">
+                    <div class="slider-row__head">
+                      <label class="control-group__label" for="transition-ms">Transition</label>
+                      <output class="slider-row__value" id="transition-val" for="transition-ms">200ms</output>
+                    </div>
+                    <input class="slider" type="range" id="transition-ms" min="0" max="1000" step="10" value="200">
+                  </div>
+                  <p class="form-group__hint" id="edit-target-hint"></p>
+                </div>
+              </fieldset>
+
+              <div class="control-group">
+                <div class="control-group__header">
+                  <span class="control-group__label" id="layers-label">Shadow Layers</span>
+                  <div class="control-group__actions">
+                    <button class="reset-btn" id="save-preset-btn" type="button"
+                      data-tooltip="Save the current shadow as a reusable preset">&#9733; Save</button>
+                    <button class="add-item-btn" id="add-layer-btn" type="button">+ Add layer</button>
+                  </div>
+                </div>
+                <p class="form-group__hint">
+                  Layers stack top to bottom. The first layer paints on top of the rest. Drag the sliders or
+                  type exact values.
+                </p>
+                <div class="layer-list" id="layer-list" role="group" aria-label="Shadow layers" aria-live="polite">
+                </div>
+              </div>
+
+              <fieldset class="control-fieldset">
+                <legend class="control-fieldset__legend">Preview Settings</legend>
+                <div class="control-group">
+                  <span class="control-group__label">Surface</span>
+                  <div class="seg-control" role="group" aria-label="Preview surface shape">
+                    <button class="seg-control__btn seg-control__btn--active" type="button" data-surface="card">Card</button>
+                    <button class="seg-control__btn" type="button" data-surface="button">Button</button>
+                    <button class="seg-control__btn" type="button" data-surface="circle">Circle</button>
+                  </div>
+                </div>
+                <div class="grid-2col">
+                  <div class="control-group">
+                    <label class="control-group__label" for="preview-shape-color">Shape color</label>
+                    <div class="color-row">
+                      <input class="color-swatch" type="color" id="preview-shape-color" value="#ffffff"
+                        aria-label="Preview shape color">
+                    </div>
+                  </div>
+                  <div class="control-group">
+                    <label class="control-group__label" for="preview-bg-color">Backdrop color</label>
+                    <div class="color-row">
+                      <input class="color-swatch" type="color" id="preview-bg-color" value="#eef1f6"
+                        aria-label="Preview backdrop color">
+                    </div>
+                  </div>
+                </div>
+                <div class="control-group">
+                  <span class="control-group__label">Backdrop swatches</span>
+                  <div class="swatch-row" id="backdrop-swatches" role="group" aria-label="Quick backdrop colors"></div>
+                </div>
+                <div class="control-group">
+                  <div class="slider-row__head">
+                    <label class="control-group__label" for="preview-radius">Corner radius</label>
+                    <output class="slider-row__value" id="preview-radius-val" for="preview-radius">12px</output>
+                  </div>
+                  <input class="slider" type="range" id="preview-radius" min="0" max="100" step="1" value="12">
+                </div>
+                <div class="control-group">
+                  <div class="slider-row__head">
+                    <label class="control-group__label" for="preview-size">Shape size</label>
+                    <output class="slider-row__value" id="preview-size-val" for="preview-size">180px</output>
+                  </div>
+                  <input class="slider" type="range" id="preview-size" min="80" max="280" step="4" value="180">
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- BUILDER PREVIEW + OUTPUT -->
+            <div class="tool-preview">
+              <div class="preview-pane">
+                <div class="preview-pane__header">
+                  <span class="preview-pane__label">Preview</span>
+                  <div class="preview-pane__tools">
+                    <span class="preview-pane__meta" id="layer-count-meta"></span>
+                    <button class="reset-btn tt-below" id="png-btn" type="button"
+                      data-tooltip="Download the preview as a PNG image">&#8681; PNG</button>
+                  </div>
+                </div>
+                <div class="shadow-stage" id="shadow-stage">
+                  <div class="shadow-shape" id="shadow-shape" role="img" tabindex="0"
+                    aria-label="Live preview of the current box-shadow"></div>
+                </div>
+                <p class="preview-hint" id="preview-hint" hidden></p>
+              </div>
+              <div class="output-pane">
+                <div class="output-pane__header">
+                  <label class="output-format" for="output-format">
+                    <span class="sr-only">Output format</span>
+                    <select class="output-format__select" id="output-format">
+                      <option value="property">CSS property</option>
+                      <option value="rule">CSS rule</option>
+                      <option value="variable">CSS variable</option>
+                      <option value="scss">SCSS variable</option>
+                      <option value="tailwind">Tailwind</option>
+                    </select>
+                  </label>
+                  <label class="selector-group" id="selector-wrap" hidden>
+                    <span class="selector-group__prefix" aria-hidden="true">.</span>
+                    <input class="selector-group__input" type="text" id="selector-input" value="card"
+                      aria-label="CSS class name for the output" autocomplete="off" spellcheck="false"
+                      maxlength="40">
+                  </label>
+                  <button class="copy-btn copy-btn--ghost tt-below" id="link-btn" type="button"
+                    data-tooltip="Copy a shareable link to this shadow"
+                    aria-label="Copy shareable link">Link</button>
+                  <button class="copy-btn tt-below" id="copy-btn" type="button"
+                    data-tooltip="Copy the CSS to your clipboard"
+                    aria-label="Copy CSS to clipboard">Copy</button>
+                </div>
+                <pre class="output-code" id="output-code" tabindex="0"></pre>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ======================== PRESETS PANEL ======================== -->
+        <div class="tab-panel" id="panel-presets" role="tabpanel" aria-labelledby="tab-presets" hidden>
+          <p class="control-intro control-intro--panel">
+            Start from a ready-made shadow, then switch to the Builder to fine-tune it. Each preset loads
+            straight into the layer editor.
+          </p>
+
+          <section class="preset-section" id="custom-preset-section" aria-labelledby="custom-preset-heading" hidden>
+            <h2 class="preset-section__title" id="custom-preset-heading">Your Presets</h2>
+            <div class="preset-grid" id="custom-preset-grid" role="list" aria-label="Your saved presets"></div>
+          </section>
+
+          <section class="preset-section" aria-labelledby="builtin-preset-heading">
+            <h2 class="preset-section__title" id="builtin-preset-heading">Built-in Presets</h2>
+            <div class="preset-grid" id="preset-grid" role="list" aria-label="Box-shadow presets"></div>
+          </section>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- AD INLINE MID PAGE -->
+    <div class="ad-slot ad-slot--inline" aria-hidden="true">
+      <span class="ad-slot__label">Advertisement</span>
+    </div>
+
+    <!-- CONTENT + SIDEBAR LAYOUT -->
+    <div class="content-layout">
+
+      <!-- MAIN COPY -->
+      <section class="content-section" aria-labelledby="content-heading">
+        <div class="content-section__body">
+          <h2 id="content-heading">How the CSS box-shadow Property Works</h2>
+          <p>
+            The <code>box-shadow</code> property attaches one or more shadows to an element's frame. A single
+            shadow is written as a short list of values: an optional <code>inset</code> keyword, a horizontal
+            offset, a vertical offset, a blur radius, a spread radius, and a color. Everything after the two
+            offsets is optional, which is why so many shadows in the wild look flat and generic. Understanding
+            each value is the difference between a shadow that reads as depth and one that reads as a gray box.
+          </p>
+          <p>
+            The full syntax is <code>box-shadow: [inset] offset-x offset-y blur spread color</code>. This
+            generator exposes every one of those values as a slider and a number field so you can see the effect
+            of each change instantly, then copy the exact declaration into your stylesheet.
+          </p>
+
+          <h3>Offset X and Offset Y</h3>
+          <p>
+            The first two length values set the horizontal and vertical offset of the shadow. Positive
+            <code>offset-x</code> pushes the shadow to the right, negative pushes it left. Positive
+            <code>offset-y</code> pushes the shadow down, negative pushes it up. A shadow with both offsets at
+            zero sits perfectly centered behind the element, which is the basis of a glow effect. Real-world
+            light usually comes from above, so most natural shadows use a small positive <code>offset-y</code>
+            and little or no <code>offset-x</code>.
+          </p>
+
+          <h3>Blur Radius</h3>
+          <p>
+            The third value is the blur radius. A blur of <code>0</code> produces a hard, sharp-edged shadow like
+            a solid duplicate of the element. Larger blur values soften and spread the edge, producing the
+            diffuse falloff that makes a shadow feel like it belongs to a real light source. Blur radius cannot
+            be negative. As a rule of thumb, the blur should be roughly double the vertical offset for a
+            believable soft shadow.
+          </p>
+
+          <h3>Spread Radius</h3>
+          <p>
+            The fourth value is the spread radius, and it is the one most developers forget exists. A positive
+            spread grows the shadow in every direction before the blur is applied, making it larger than the
+            element. A negative spread shrinks the shadow, which is a powerful trick for creating a tight,
+            contained shadow that only peeks out from one edge. Combining a positive vertical offset with a
+            negative spread produces the subtle "lifted card" look used across modern interfaces.
+          </p>
+
+          <h3>The Shadow Color and Opacity</h3>
+          <p>
+            The final value is the color. Pure black at full opacity almost never looks right. Real shadows are
+            semi-transparent and often carry a hint of the surrounding hue. This tool outputs every color as an
+            <code>rgba()</code> value with an opacity slider so you can dial the shadow back to the 10 to 25
+            percent alpha range where believable shadows live. For colored glows, raise the opacity and pick a
+            saturated hue instead of black.
+          </p>
+
+          <h3>Inset Shadows</h3>
+          <p>
+            Adding the <code>inset</code> keyword draws the shadow inside the element's border box instead of
+            outside it. Inset shadows are how you create pressed buttons, inset form fields, inner glows, and
+            recessed panels. The offset and blur values work the same way, but the shadow now falls on the
+            interior of the element. You can freely mix inset and outset shadows in the same declaration.
+          </p>
+
+          <h3>Stacking Multiple Shadows</h3>
+          <p>
+            The real power of <code>box-shadow</code> is that it accepts a comma-separated list of shadows. Each
+            shadow in the list is painted independently, and earlier shadows in the list render on top of later
+            ones. This is the single most important technique for realistic depth: instead of one heavy shadow,
+            professional designers layer several light shadows at increasing blur and offset. The result is a
+            smooth, natural falloff that a single shadow can never reproduce.
+          </p>
+          <p>
+            A typical layered shadow uses three to six layers. The tightest layer sits close to the element with
+            a small offset and low blur to define the contact edge. Each subsequent layer increases the offset
+            and blur while decreasing the opacity, mimicking how ambient light scatters. The Presets tab in this
+            tool includes several ready-made layered shadows you can load and study.
+          </p>
+
+          <h3>Material Design Elevation</h3>
+          <p>
+            Google's Material Design system formalized layered shadows into an elevation scale. Each elevation
+            level from 1dp to 24dp maps to a specific combination of shadow layers: an umbra (the darkest, tight
+            contact shadow), a penumbra (the mid-range soft shadow), and an ambient shadow (the widest, faintest
+            layer). Reproducing these by hand is tedious, which is exactly why the elevation presets in this tool
+            ship the exact three-layer values for common elevation steps.
+          </p>
+
+          <h3>Neumorphism and Soft UI</h3>
+          <p>
+            Neumorphism, or soft UI, is a style built entirely on paired box-shadows. An element gets one light
+            shadow offset toward the light source and one dark shadow offset away from it, both against a
+            background of the same color as the element. The effect makes controls look extruded from or pressed
+            into the surface. Because it depends on precise matching shadow pairs, it is a natural fit for a
+            generator: the neumorphism preset computes the light and dark pair for you.
+          </p>
+
+          <h3>Box Shadow vs Drop Shadow</h3>
+          <p>
+            <code>box-shadow</code> follows the rectangular border box of an element, including its
+            <code>border-radius</code>. If you need a shadow that follows the actual shape of a non-rectangular
+            element, such as a PNG with transparency or a clipped shape, you need the
+            <code>filter: drop-shadow()</code> function instead. For standard cards, buttons, modals, and panels,
+            <code>box-shadow</code> is the correct and more performant choice because it does not force the
+            browser to trace the element's alpha channel.
+          </p>
+
+          <h3>Performance Considerations</h3>
+          <p>
+            Shadows are painted by the compositor and are generally cheap, but very large blur radii across many
+            layered shadows on many elements can add up on low-powered devices. If you animate a shadow, animate
+            <code>opacity</code> on a pseudo-element holding the shadow rather than animating the
+            <code>box-shadow</code> value directly, since animating blur and spread forces expensive repaints on
+            every frame. For static shadows, layer freely: the paint cost of a stacked shadow at rest is
+            negligible.
+          </p>
+
+          <h3>Browser Support</h3>
+          <p>
+            <code>box-shadow</code> is supported in every browser in use today, including all versions of Chrome,
+            Firefox, Safari, and Edge, and has been unprefixed since 2011. Inset shadows, spread radius, and
+            multiple comma-separated shadows are all part of the same universally supported specification. You
+            can use everything this generator outputs without a fallback or a vendor prefix.
+          </p>
+        </div>
+      </section>
+
+      <!-- SIDEBAR AD -->
+      <aside class="content-sidebar" aria-label="Advertisements">
+        <div class="ad-slot ad-slot--sidebar" aria-hidden="true">
+          <span class="ad-slot__label">Advertisement</span>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- AD MEDIUM RECTANGLE -->
+    <div class="ad-slot ad-slot--rectangle" aria-hidden="true">
+      <span class="ad-slot__label">Advertisement</span>
+    </div>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <div class="faq-section__inner">
+        <h2 class="faq-section__title" id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq__accordion" id="faq-accordion" aria-label="FAQ accordion">
+          <!-- Populated dynamically by js/content.js from data/faq.json -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="site-footer__inner">
+      <p class="site-footer__copy">
+        &copy; <span id="footer-year"></span> BoxShadowGen. All rights reserved.
+      </p>
+      <p class="site-footer__hub-link-wrap">
+        Looking for more utilities? <a class="site-footer__hub-link" href="https://otherusefultools.com/" target="_blank" rel="noopener">Visit
+          OtherUsefulTools.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/content.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+[
+  {
+    "question": "What is the CSS box-shadow syntax?",
+    "answer": "The full syntax is box-shadow: [inset] offset-x offset-y blur spread color. Only offset-x and offset-y are required. Blur, spread, the inset keyword, and color are optional. A value like box-shadow: 0 10px 20px rgba(0,0,0,0.15) sets no horizontal offset, a 10px downward offset, a 20px blur, no spread, and a semi-transparent black color."
+  },
+  {
+    "question": "What does the spread radius do?",
+    "answer": "The spread radius is the fourth length value. A positive spread grows the shadow in every direction before the blur is applied, making it larger than the element. A negative spread shrinks the shadow. Negative spread combined with a positive vertical offset is the trick behind the tight, contained 'lifted card' shadow used across modern interfaces."
+  },
+  {
+    "question": "How do I stack multiple box-shadows?",
+    "answer": "box-shadow accepts a comma-separated list. Each shadow is painted independently, and shadows earlier in the list render on top of later ones. Layering three to six light shadows at increasing offset and blur produces a far more natural depth than a single heavy shadow. This generator lets you add, reorder, and duplicate layers, then copies the full comma-separated value."
+  },
+  {
+    "question": "What is an inset shadow?",
+    "answer": "Adding the inset keyword draws the shadow inside the element's border box instead of outside it. Inset shadows create pressed buttons, recessed panels, inner glows, and inset form fields. You can mix inset and outset shadows freely in the same declaration. Toggle the Inset checkbox on any layer in the builder to switch that layer."
+  },
+  {
+    "question": "How do I create a glow effect with box-shadow?",
+    "answer": "Set both offsets to zero so the shadow sits centered behind the element, then use a blur radius and a saturated color at moderate opacity. For example, box-shadow: 0 0 22px 2px rgba(59,130,246,0.55) produces a blue glow. The Glow preset in this tool loads exactly this pattern for you to adjust."
+  },
+  {
+    "question": "What is the difference between box-shadow and filter: drop-shadow()?",
+    "answer": "box-shadow follows the rectangular border box of an element, including its border-radius. filter: drop-shadow() follows the actual painted shape, including transparency in PNGs and clipped shapes. For standard cards, buttons, and panels, box-shadow is the correct and more performant choice. Use drop-shadow only when you need the shadow to trace a non-rectangular shape."
+  },
+  {
+    "question": "Why does pure black look wrong for shadows?",
+    "answer": "Real shadows are semi-transparent and diffuse, never solid black. Opaque black shadows look heavy and artificial. Believable shadows usually sit in the 10 to 25 percent opacity range. This tool outputs every color as an rgba() value with an opacity slider so you can dial the alpha down to a natural level."
+  },
+  {
+    "question": "What are Material Design elevation shadows?",
+    "answer": "Material Design maps each elevation level to a specific set of three shadow layers: an umbra (the tight, dark contact shadow), a penumbra (the mid-range soft shadow), and an ambient shadow (the widest, faintest layer). The Material presets in this tool ship the exact three-layer values so you do not have to reproduce them by hand."
+  },
+  {
+    "question": "How do I make a neumorphism (soft UI) shadow?",
+    "answer": "Neumorphism uses a matched pair of shadows against a background the same color as the element: one light shadow offset toward the light source and one dark shadow offset away from it. The Neumorphic preset in this generator loads the light and dark pair. Set the shape color and backdrop color to the same value in Preview Settings to see the full effect."
+  },
+  {
+    "question": "Does box-shadow work in all browsers?",
+    "answer": "Yes. box-shadow is supported in every browser in use today and has been unprefixed since 2011. Inset shadows, spread radius, and multiple comma-separated shadows are all part of the same universally supported specification. You can use everything this generator outputs with no vendor prefix and no fallback."
+  },
+  {
+    "question": "Is animating box-shadow bad for performance?",
+    "answer": "Animating the box-shadow value directly forces the browser to repaint on every frame, which can stutter on low-powered devices. For smooth shadow animations, place the shadow on a pseudo-element and animate its opacity instead. Static shadows, even heavily layered ones, are cheap to paint at rest and can be used freely."
+  },
+  {
+    "question": "Does this tool save my work?",
+    "answer": "Yes. Your layers and preview settings are saved to your browser's localStorage automatically, so your shadow is still there when you return. Nothing is sent to a server. Use the Reset button to clear everything back to defaults."
+  },
+  {
+    "question": "Can I edit a box-shadow I already have?",
+    "answer": "Yes. Open the Import from CSS panel and paste any box-shadow value or full declaration, including multiple comma-separated layers, inset shadows, and rgb, rgba, hex, hsl, or named colors. The tool parses it back into editable layers so you can tweak an existing shadow instead of rebuilding it from scratch."
+  },
+  {
+    "question": "Can I share a shadow with someone else?",
+    "answer": "Yes. The current shadow is encoded into the page URL as you work, and the Link button copies a shareable permalink. Anyone who opens that link sees the exact same shadow loaded in the builder. Because everything is encoded in the URL, no account or server is involved."
+  },
+  {
+    "question": "Can I build a hover shadow with a transition?",
+    "answer": "Yes. Enable the hover state to design a separate resting and hover shadow. The output includes both rules plus a box-shadow transition and a prefers-reduced-motion guard that disables the animation for users who request reduced motion. This is the standard accessible pattern for a card or button that lifts on hover."
+  },
+  {
+    "question": "What output formats does the generator support?",
+    "answer": "Single-state shadows can be copied as a raw CSS property, a full CSS rule, a CSS custom property, an SCSS variable, or a Tailwind arbitrary-value shadow class. You can also export the preview as a PNG image, and save any shadow you build as a reusable custom preset stored in your browser."
+  }
+]
