@@ -1,62 +1,57 @@
-# Reddit Post Draft (r/CSS)
+# Reddit Post Draft (r/webdev)
 
 Target URL: https://boxshadowgen.com
-Subreddit: r/CSS
+Subreddit: r/webdev (or r/Frontend)
 
-Use this as a value-first post. Keep tone practical, avoid promotional language, and disclose it is your project.
+Angle: State the problem clearly, explain how the tool solves it, invite feedback. Transparent that it is your project.
 
 ---
 
 ## Title Option 1
 
-I built a visual CSS box-shadow generator with multi-layer support. Looking for feedback from r/CSS
+Multi-layer box shadows are tedious to write by hand. I made a free visual builder for it.
 
 ## Title Option 2
 
-Built a layered box-shadow builder with inset support, presets, and CSS export. What would you improve?
+Free box-shadow generator with per-layer controls, inset support, and presets
 
 ## Title Option 3
 
-Would love r/CSS feedback on this box-shadow generator (multi-layer, inset, live preview)
+I made a box-shadow tool that handles multi-layer stacking and exports clean CSS
 
 ---
 
 ## Post Body (Copy/Paste)
 
-Hey folks, I built a small tool to speed up box-shadow work:
+Multi-layer box shadows are one of those CSS patterns that look simple on the surface but eat time in practice. Getting realistic depth means stacking 2-3 layers with different offsets, blurs, and opacities, and tuning those values blind in a stylesheet is slow. Neumorphic effects and colored glows make it worse because you need precise color and opacity coordination between layers.
+
+I built a free tool to solve this:
 https://boxshadowgen.com
 
-It lets you build shadows visually and copy production-ready CSS.
+How it works:
 
-Current features:
+- Add as many shadow layers as you need, each with independent controls for offset, blur, spread, color, and opacity
+- Toggle any layer to inset
+- See the combined result update live on a preview surface (card, circle, or button)
+- Use presets for common patterns like material elevation, soft ambient, neumorphic, and neon glow
+- Copy the final CSS when it looks right
 
-- Multi-layer shadow stacking with per-layer controls
-- Inset shadow support
-- Offset, blur, spread, color, and opacity controls
-- Preset library for common effects (card lift, glow, neumorphic, etc.)
-- Live preview on a neutral background
-- Copy-ready CSS output
+The output is standard box-shadow syntax with no dependencies. You paste it into your project and keep going.
 
-I made it because multi-layer shadows take too much trial and error to tune by hand, especially when matching a design comp or building neumorphic effects.
+I made this because I wanted a faster way to get from "I need a shadow that looks like X" to production-ready CSS without round-tripping between my editor and the browser dozens of times.
 
-If you are open to sharing feedback, I would love input on:
-
-1. Which shadow controls feel missing for real production workflows?
-2. What presets would save the most time for common use cases?
-3. Any edge cases around inset or colored shadows I should handle better?
-
-Happy to implement suggestions from this thread.
+It is free, no account needed, and I am actively developing it. If you try it and something feels off or missing, I would genuinely like to hear about it.
 
 ---
 
-## Short Comment Reply (if someone asks for motivation)
+## Short Comment Reply (if someone asks about sharing)
 
-Main goal is reducing shadow iteration time. Multi-layer shadows in particular are slow to tune manually, and I wanted something that produces usable CSS quickly so I can keep refining in my actual codebase.
+You can share a link to any shadow config. The state is encoded in the URL hash, so the recipient sees the exact shadow you built without needing a backend or account.
 
-## Short Comment Reply (if someone says "this looks promotional")
+## Short Comment Reply (if someone suggests a feature)
 
-Fair point. I shared it mainly to get technical feedback from people who use box-shadow heavily in real projects. Happy to remove if it does not fit the sub rules.
+That is a good idea. I will look into adding that. Appreciate the feedback.
 
 ## Short Comment Reply (if someone asks about browser support)
 
-Exported CSS uses standard box-shadow syntax with no vendor prefixes needed. The inset keyword and multi-layer comma syntax have full modern browser support.
+The exported CSS is standard box-shadow syntax. No vendor prefixes needed. Multi-layer and inset have full support in all modern browsers.

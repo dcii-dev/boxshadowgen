@@ -792,6 +792,7 @@ code {
   justify-content: center;
   min-height: 22rem;
   padding: 2.5rem;
+  overflow: hidden;
   transition: background-color 0.15s ease;
 }
 
