@@ -1611,7 +1611,6 @@ details[open] .faq__question::after {
 }
 
 [data-tooltip]:hover::after,
-[data-tooltip]:focus::after,
 [data-tooltip]:focus-visible::after {
   opacity: 1;
 }
@@ -1623,7 +1622,6 @@ body.tooltips-hidden [data-tooltip]::before {
 }
 
 [data-tooltip]:hover::before,
-[data-tooltip]:focus::before,
 [data-tooltip]:focus-visible::before {
   opacity: 1;
 }
